@@ -572,12 +572,33 @@
           const data = await res.json();
           if (data && data.ok === false) throw new Error(data.error || 'Request failed');
           setSyncStatus(`Synced ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`);
-          return true;
+          return data || true;
         } catch (err) {
           setSyncStatus('Sync error — please refresh');
           showToast('Sync failed — check connection');
-          return false;
+          return null;
         }
+      }
+
+      function buildItemPayload(item) {
+        return {
+          id: item.ID,
+          ID: item.ID,
+          name: item.Name,
+          Name: item.Name,
+          freezer: item.Freezer,
+          Freezer: item.Freezer,
+          category: item.Category,
+          Category: item.Category,
+          quantity: item.Quantity,
+          Quantity: item.Quantity,
+          unit: item.Unit,
+          Unit: item.Unit,
+          dateAdded: item['Date Added'],
+          'Date Added': item['Date Added'],
+          notes: item.Notes,
+          Notes: item.Notes
+        };
       }
 
       function getAgeDays(dateStr) {
@@ -845,7 +866,7 @@
           saveItems();
           render();
           showToast(`${item.Name}: ${item.Quantity} left`);
-          postToSheet('update', { item, ID: item.ID, Quantity: item.Quantity });
+          postToSheet('update', buildItemPayload(item));
         }
       }
 
@@ -859,7 +880,7 @@
         saveItems();
         render();
         showToast(`Restored ${restoredName}`);
-        postToSheet('add', { item: restored, ...restored });
+        postToSheet('add', buildItemPayload(restored));
       });
 
       // Bottom-Sheet Edit Drawer
@@ -911,27 +932,7 @@
         saveItems();
         syncEditDrawerUI(item);
         render();
-        postToSheet('update', { item, ID: item.ID, Quantity: item.Quantity });
-      });
-
-      document.getElementById('editDecBtn').addEventListener('click', () => {
-        const item = state.items.find(i => i.ID === state.editingId);
-        if (!item) return;
-        if (item.Quantity <= 1) {
-          const idx = state.items.findIndex(i => i.ID === item.ID);
-          const removed = state.items.splice(idx, 1)[0];
-          editDialog.close();
-          saveItems();
-          render();
-          showToast(`Removed ${removed.Name}`, { item: removed, index: idx });
-          postToSheet('delete', { ID: removed.ID, id: removed.ID });
-        } else {
-          item.Quantity -= 1;
-          saveItems();
-          syncEditDrawerUI(item);
-          render();
-          postToSheet('update', { item, ID: item.ID, Quantity: item.Quantity });
-        }
+        postToSheet('update', buildItemPayload(item));
       });
 
       document.getElementById('editMoveBtn').addEventListener('click', () => {
@@ -985,12 +986,7 @@
       });
 
       document.getElementById('closeAddBtn').addEventListener('click', () => addDialog.close());
-      document.getElementById('cancelAddBtn').addEventListener('click', () => addDialog.close());
-      addDialog.addEventListener('click', e => {
-        if (e.target === addDialog) addDialog.close();
-      });
-
-      addForm.addEventListener('submit', e => {
+      addForm.addEventListener('submit', async e => {
         e.preventDefault();
         const rawQty = document.getElementById('addQty').value.trim();
         const parsedQty = rawQty ? Math.max(1, parseInt(rawQty, 10) || 1) : 1;
@@ -1010,7 +1006,12 @@
         saveItems();
         render();
         showToast(`Added ${entry.Name}`);
-        postToSheet('add', { item: entry, ...entry });
+        const res = await postToSheet('add', buildItemPayload(entry));
+        const serverId = res && (res.id || res.ID || (res.item && (res.item.id || res.item.ID)));
+        if (serverId) {
+          entry.ID = serverId;
+          saveItems();
+        }
       });
 
       render();
