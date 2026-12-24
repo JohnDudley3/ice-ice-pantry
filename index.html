@@ -116,7 +116,6 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Bold tactile pantry borders & hard-edge shadows */
     .pb-card {
       border: 2px solid var(--border);
       box-shadow: 3px 3px 0 var(--shadow);
@@ -148,7 +147,6 @@
       box-shadow: 3px 3px 0 var(--shadow);
     }
 
-    /* High-contrast Dark Mode overrides for primary actions & aging badge */
     html.dark #openAddBtn {
       background-color: #F59E0B !important;
       color: #121417 !important;
@@ -172,7 +170,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Native dialog slide-up bottom sheet */
     dialog {
       background-color: var(--surface);
       color: var(--ink);
@@ -197,7 +194,6 @@
       animation: sheetUp 0.18s ease-out;
     }
 
-    /* Custom SVG chevron with generous right padding on select dropdowns */
     select {
       appearance: none;
       -webkit-appearance: none;
@@ -243,7 +239,6 @@
   <!-- Sticky Search & Filter Bar -->
   <div class="sticky top-0 z-30 border-b-2 px-4 py-3" style="background-color: var(--bg); border-color: var(--border);">
     <div class="max-w-5xl mx-auto space-y-2.5">
-      <!-- Search + Segmented Location Pills -->
       <div class="flex flex-col sm:flex-row gap-2.5">
         <div class="relative flex-1">
           <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -261,10 +256,10 @@
 
         <!-- Location Segmented Pills -->
         <div class="grid grid-cols-4 gap-1 p-1 rounded-full border-2 shrink-0 sm:w-80" style="background-color: var(--surface); border-color: var(--border);" role="tablist" aria-label="Filter by location">
-          <button type="button" data-freezer="All" class="freezer-pill py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wide transition-colors">All</button>
-          <button type="button" data-freezer="Kitchen" class="freezer-pill py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wide transition-colors">Kitchen</button>
-          <button type="button" data-freezer="Garage" class="freezer-pill py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wide transition-colors">Garage</button>
-          <button type="button" data-freezer="Pantry" class="freezer-pill py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wide transition-colors">Pantry</button>
+          <button type="button" data-location="All" class="location-pill py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wide transition-colors">All</button>
+          <button type="button" data-location="Kitchen Freezer" class="location-pill py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wide transition-colors">Kitchen</button>
+          <button type="button" data-location="Garage Freezer" class="location-pill py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wide transition-colors">Garage</button>
+          <button type="button" data-location="Pantry" class="location-pill py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wide transition-colors">Pantry</button>
         </div>
       </div>
 
@@ -278,7 +273,6 @@
           <span>⚠</span>
           <span>Aging</span>
         </button>
-        <!-- Category pills rendered here -->
       </div>
     </div>
   </div>
@@ -341,8 +335,8 @@
   <dialog id="editDialog" class="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-0 m-0 mt-auto sm:m-auto">
     <div id="editHeaderTint" class="px-5 py-4 border-b-2 flex items-start justify-between gap-3" style="border-color: var(--border);">
       <div class="min-w-0">
-        <div class="flex items-center gap-2 mb-1">
-          <span id="editFreezerBadge" class="px-2 py-0.5 rounded-full text-[11px] font-black uppercase border-2" style="background-color: var(--surface); border-color: var(--border);">Kitchen</span>
+        <div class="flex items-center gap-2 mb-1 flex-wrap">
+          <span id="editLocationBadge" class="px-2 py-0.5 rounded-full text-[11px] font-black uppercase border-2" style="background-color: var(--surface); border-color: var(--border);">Kitchen Freezer</span>
           <span id="editAgeBadge" class="px-2 py-0.5 rounded-full text-[11px] font-black border-2" style="border-color: var(--border);">0d</span>
         </div>
         <h2 id="editTitle" class="text-xl font-black leading-tight break-words">Item Name</h2>
@@ -354,7 +348,6 @@
     </div>
 
     <div class="p-5 space-y-4">
-      <!-- Quantity Stepper -->
       <div class="flex items-center justify-between gap-3">
         <span class="text-xs font-black uppercase tracking-wider" style="color: var(--muted);">Quantity</span>
         <div class="inline-flex items-center gap-2">
@@ -364,23 +357,20 @@
         </div>
       </div>
 
-      <!-- Move Location -->
       <div class="flex items-center justify-between gap-3">
         <label for="editLocationSelect" class="text-xs font-black uppercase tracking-wider" style="color: var(--muted);">Location</label>
         <select id="editLocationSelect" class="h-10 px-3 rounded-full text-xs font-black uppercase border-2" style="background-color: var(--cat-meal); color: var(--ink); border-color: var(--border);">
-          <option value="Kitchen">Kitchen</option>
-          <option value="Garage">Garage</option>
+          <option value="Kitchen Freezer">Kitchen Freezer</option>
+          <option value="Garage Freezer">Garage Freezer</option>
           <option value="Pantry">Pantry</option>
         </select>
       </div>
 
-      <!-- Edit Notes -->
       <div>
         <label for="editNotesInput" class="block text-xs font-black uppercase tracking-wider mb-1.5" style="color: var(--muted);">Notes</label>
         <textarea id="editNotesInput" rows="2" placeholder="Add shelf location or prep notes..." class="w-full p-3 rounded-2xl text-sm font-semibold border-2 resize-none focus:outline-none" style="background-color: var(--bg); color: var(--ink); border-color: var(--border);"></textarea>
       </div>
 
-      <!-- Drawer Footer Actions -->
       <div class="flex items-center justify-between gap-3 pt-1">
         <button id="editDeleteBtn" type="button" class="pb-btn px-4 py-2.5 rounded-full text-xs font-black uppercase tracking-wide" style="background-color: var(--alert-bg); color: var(--alert-ink);">
           Delete Item
@@ -392,7 +382,7 @@
     </div>
   </dialog>
 
-  <!-- Add Item Modal (8-Column Schema) -->
+  <!-- Add Item Modal -->
   <dialog id="addDialog" class="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-0 m-0 mt-auto sm:m-auto">
     <form id="addForm" method="dialog">
       <div class="px-5 py-4 border-b-2 flex items-center justify-between" style="background-color: var(--cat-stock); border-color: var(--border);">
@@ -410,10 +400,10 @@
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="addFreezer" class="block text-[11px] font-black uppercase tracking-wider mb-1" style="color: var(--muted);">Location *</label>
-            <select id="addFreezer" required class="w-full h-10 px-3 rounded-xl text-sm font-bold border-2" style="background-color: var(--bg); color: var(--ink); border-color: var(--border);">
-              <option value="Kitchen">Kitchen</option>
-              <option value="Garage">Garage</option>
+            <label for="addLocation" class="block text-[11px] font-black uppercase tracking-wider mb-1" style="color: var(--muted);">Location *</label>
+            <select id="addLocation" required class="w-full h-10 px-3 rounded-xl text-sm font-bold border-2" style="background-color: var(--bg); color: var(--ink); border-color: var(--border);">
+              <option value="Kitchen Freezer">Kitchen Freezer</option>
+              <option value="Garage Freezer">Garage Freezer</option>
               <option value="Pantry">Pantry</option>
             </select>
           </div>
@@ -468,7 +458,7 @@
         url: 'https://script.google.com/macros/s/AKfycbyErHZS3Fw3ZdnWgmpsp5Na04dIrs62BYS5edhhg-3kN3Swq0GX_8ADjcZAgfRDI4nD4A/exec',
         token: '7f107813d776a2e61ff59123cce9113d'
       };
-      const STORAGE_KEY = 'ice_ice_pantry_cache_v1';
+      const STORAGE_KEY = 'ice_ice_pantry_cache_v2';
       const THEME_KEY = 'color_block_theme_v1';
 
       const CATEGORIES = [
@@ -520,6 +510,32 @@
         'Other': 'var(--cat-other-badge, var(--ink))'
       };
 
+      function normalizeLocation(val) {
+        const s = String(val || '').trim();
+        if (s === 'Pantry') return 'Pantry';
+        if (s === 'Garage' || s === 'Garage Freezer') return 'Garage Freezer';
+        return 'Kitchen Freezer';
+      }
+
+      function getLocation(item) {
+        return normalizeLocation(item.Location ?? item.location ?? item.Freezer ?? item.freezer);
+      }
+
+      function shortLocationLabel(loc) {
+        if (loc === 'Kitchen Freezer') return 'Kitchen';
+        if (loc === 'Garage Freezer') return 'Garage';
+        return loc;
+      }
+
+      function normalizeItem(item) {
+        const loc = getLocation(item);
+        return {
+          ...item,
+          Location: loc,
+          Freezer: loc
+        };
+      }
+
       function daysAgoStr(days) {
         const d = new Date();
         d.setHours(12, 0, 0, 0);
@@ -528,19 +544,13 @@
       }
 
       const SEED_ITEMS = [
-        { ID: 'FRZ-001', Name: 'Chicken Stock', Freezer: 'Kitchen', Category: 'Stocks & Sauces', Quantity: 4, Unit: '1-cup portion', 'Date Added': daysAgoStr(11), Notes: 'Roasted bones, low sodium' },
-        { ID: 'FRZ-002', Name: 'Beef Chuck Roast', Freezer: 'Garage', Category: 'Meats', Quantity: 2, Unit: '2.5 lb pack', 'Date Added': daysAgoStr(96), Notes: 'Bottom basket — thaw overnight' },
-        { ID: 'FRZ-003', Name: 'Marinara Sauce', Freezer: 'Kitchen', Category: 'Stocks & Sauces', Quantity: 3, Unit: 'quart', 'Date Added': daysAgoStr(14), Notes: 'San Marzano tomatoes & basil' },
-        { ID: 'FRZ-004', Name: 'Sourdough Boule', Freezer: 'Kitchen', Category: 'Bread/Baked', Quantity: 1, Unit: 'loaf', 'Date Added': daysAgoStr(9), Notes: 'Pre-sliced in freezer bag' },
-        { ID: 'FRZ-005', Name: 'Turkey Chili', Freezer: 'Garage', Category: 'Prepared Meals', Quantity: 5, Unit: '1-cup portion', 'Date Added': daysAgoStr(68), Notes: 'Spicy batch' },
-        { ID: 'FRZ-006', Name: 'Wild Salmon Fillets', Freezer: 'Garage', Category: 'Meats', Quantity: 4, Unit: 'fillet', 'Date Added': daysAgoStr(27), Notes: 'Vacuum sealed individually' },
-        { ID: 'FRZ-007', Name: 'Butternut Squash', Freezer: 'Kitchen', Category: 'Vegetables', Quantity: 2, Unit: 'bag', 'Date Added': daysAgoStr(42), Notes: 'Cubed for soup' },
-        { ID: 'FRZ-008', Name: 'Sweet Corn Kernels', Freezer: 'Garage', Category: 'Vegetables', Quantity: 3, Unit: 'bag', 'Date Added': daysAgoStr(104), Notes: 'Summer farm stand batch' }
-      ];
+        { ID: 'FRZ-001', Name: 'Chicken Stock', Location: 'Kitchen Freezer', Category: 'Stocks & Sauces', Quantity: 4, Unit: '1-cup portion', 'Date Added': daysAgoStr(5), Notes: 'Roasted bones, low sodium' },
+        { ID: 'FRZ-002', Name: 'Pistachios', Location: 'Pantry', Category: 'Snacks', Quantity: 1, Unit: 'bag', 'Date Added': daysAgoStr(0), Notes: 'shelled, unsalted' }
+      ].map(normalizeItem);
 
       let state = {
         items: loadItems(),
-        freezer: 'All',
+        location: 'All',
         category: 'All',
         agingOnly: false,
         search: '',
@@ -553,7 +563,7 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return structuredClone(SEED_ITEMS);
           const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : structuredClone(SEED_ITEMS);
+          return Array.isArray(parsed) ? parsed.map(normalizeItem) : structuredClone(SEED_ITEMS);
         } catch {
           return structuredClone(SEED_ITEMS);
         }
@@ -562,9 +572,7 @@
       function saveItems() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
-        } catch {
-          // Ignore storage quota errors in restricted preview sandboxes
-        }
+        } catch {}
       }
 
       function setSyncStatus(msg) {
@@ -579,7 +587,7 @@
           const data = await res.json();
           const rows = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : null);
           if (rows) {
-            state.items = rows;
+            state.items = rows.map(normalizeItem);
             saveItems();
             render();
             setSyncStatus(`Synced ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`);
@@ -615,13 +623,16 @@
       }
 
       function buildItemPayload(item) {
+        const loc = getLocation(item);
         return {
           id: item.ID,
           ID: item.ID,
           name: item.Name,
           Name: item.Name,
-          freezer: item.Freezer,
-          Freezer: item.Freezer,
+          location: loc,
+          Location: loc,
+          freezer: loc,
+          Freezer: loc,
           category: item.Category,
           Category: item.Category,
           quantity: item.Quantity,
@@ -645,7 +656,7 @@
 
       function isItemAging(item) {
         const days = getAgeDays(item['Date Added']);
-        return item.Freezer === 'Pantry' ? days >= 180 : days >= 60;
+        return getLocation(item) === 'Pantry' ? days >= 180 : days >= 60;
       }
 
       function escapeHtml(str) {
@@ -675,8 +686,8 @@
         }, 4500);
       }
 
-      function agingBadgeHtml(days, location) {
-        const isPantry = location === 'Pantry';
+      function agingBadgeHtml(days, loc) {
+        const isPantry = loc === 'Pantry';
         const alertAt = isPantry ? 180 : 60;
         const warnAt = isPantry ? 90 : 30;
         if (days >= alertAt) {
@@ -693,8 +704,8 @@
         document.getElementById('statTotal').textContent = `${state.items.length} Item${state.items.length === 1 ? '' : 's'}`;
         document.getElementById('statAging').textContent = `${agingCount} Aging`;
 
-        document.querySelectorAll('.freezer-pill').forEach(btn => {
-          const active = state.freezer === btn.dataset.freezer;
+        document.querySelectorAll('.location-pill').forEach(btn => {
+          const active = state.location === btn.dataset.location;
           btn.style.backgroundColor = active ? 'var(--accent)' : 'transparent';
           btn.style.color = active ? 'var(--accent-ink)' : 'var(--ink)';
         });
@@ -741,11 +752,12 @@
         const q = state.search.trim().toLowerCase();
 
         const filtered = state.items.filter(item => {
-          if (state.freezer !== 'All' && item.Freezer !== state.freezer) return false;
+          const loc = getLocation(item);
+          if (state.location !== 'All' && loc !== state.location) return false;
           if (state.category !== 'All' && item.Category !== state.category) return false;
           if (state.agingOnly && !isItemAging(item)) return false;
           if (q) {
-            const hay = `${item.ID} ${item.Name} ${item.Freezer} ${item.Category} ${item.Unit} ${item.Notes}`.toLowerCase();
+            const hay = `${item.ID} ${item.Name} ${loc} ${item.Category} ${item.Unit} ${item.Notes}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -759,6 +771,8 @@
         empty.classList.add('hidden');
 
         grid.innerHTML = filtered.map(item => {
+          const loc = getLocation(item);
+          const badgeText = shortLocationLabel(loc);
           const days = getAgeDays(item['Date Added']);
           const bg = CATEGORY_VARS[item.Category] || 'var(--cat-other)';
           const tileBorder = CATEGORY_BORDERS[item.Category] || 'var(--border)';
@@ -771,16 +785,16 @@
               data-open-edit="${escapeHtml(item.ID)}"
               role="button"
               tabindex="0"
-              aria-label="Edit ${escapeHtml(item.Name)}, ${item.Quantity}${ariaUnit} in ${escapeHtml(item.Freezer)}"
+              aria-label="Edit ${escapeHtml(item.Name)}, ${item.Quantity}${ariaUnit} in ${escapeHtml(loc)}"
               class="pb-card rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-h-[172px] sm:min-h-[192px] cursor-pointer select-none focus:outline-none focus:ring-2"
               style="background-color: ${bg}; border-color: ${tileBorder}; --tile-badge: ${tileBadge}; --tw-ring-color: var(--ink);"
             >
               <!-- Top Row: Location Badge + Smart Aging Pill -->
               <div class="flex items-start justify-between gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-black uppercase border-2" style="background-color: var(--surface); border-color: ${tileBorder};">
-                  ${escapeHtml(item.Freezer)}
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-black uppercase border-2 whitespace-nowrap" style="background-color: var(--surface); border-color: ${tileBorder};">
+                  ${escapeHtml(badgeText)}
                 </span>
-                ${agingBadgeHtml(days, item.Freezer)}
+                ${agingBadgeHtml(days, loc)}
               </div>
 
               <!-- Center: Item Name + Huge Tabular Qty + Unit -->
@@ -821,7 +835,6 @@
         renderGrid();
       }
 
-      // Theme Init & Toggle
       function applyTheme(dark) {
         document.documentElement.classList.toggle('dark', dark);
         document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
@@ -834,7 +847,6 @@
         applyTheme(next);
       });
 
-      // Debounced Search (~120ms)
       let searchTimer = null;
       document.getElementById('searchInput').addEventListener('input', e => {
         const val = e.target.value;
@@ -845,9 +857,9 @@
         }, 120);
       });
 
-      document.querySelectorAll('.freezer-pill').forEach(btn => {
+      document.querySelectorAll('.location-pill').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.freezer = btn.dataset.freezer;
+          state.location = btn.dataset.location;
           render();
         });
       });
@@ -859,7 +871,7 @@
 
       document.getElementById('clearFiltersBtn').addEventListener('click', () => {
         state.search = '';
-        state.freezer = 'All';
+        state.location = 'All';
         state.category = 'All';
         state.agingOnly = false;
         document.getElementById('searchInput').value = '';
@@ -868,7 +880,6 @@
 
       document.getElementById('refreshBtn').addEventListener('click', fetchFromSheet);
 
-      // Grid Clicks: 'Use 1' Quick Pull vs Open Bottom-Sheet Drawer
       const tileGrid = document.getElementById('tileGrid');
       tileGrid.addEventListener('click', e => {
         const decBtn = e.target.closest('button[data-quick-dec]');
@@ -914,7 +925,7 @@
 
       document.getElementById('toastUndoBtn').addEventListener('click', () => {
         if (!state.lastUndo) return;
-        const restored = state.lastUndo.item;
+        const restored = normalizeItem(state.lastUndo.item);
         state.items.splice(Math.min(state.lastUndo.index, state.items.length), 0, restored);
         const restoredName = restored.Name;
         state.lastUndo = null;
@@ -925,15 +936,15 @@
         postToSheet('add', buildItemPayload(restored));
       });
 
-      // Bottom-Sheet Edit Drawer
       const editDialog = document.getElementById('editDialog');
       function syncEditDrawerUI(item) {
+        const loc = getLocation(item);
         const days = getAgeDays(item['Date Added']);
-        const isPantry = item.Freezer === 'Pantry';
+        const isPantry = loc === 'Pantry';
         const alertAt = isPantry ? 180 : 60;
         const warnAt = isPantry ? 90 : 30;
         document.getElementById('editHeaderTint').style.backgroundColor = CATEGORY_VARS[item.Category] || 'var(--cat-other)';
-        document.getElementById('editFreezerBadge').textContent = item.Freezer;
+        document.getElementById('editLocationBadge').textContent = loc;
         const ageEl = document.getElementById('editAgeBadge');
         if (days >= alertAt) {
           ageEl.textContent = `${days}d · ${alertAt}d+`;
@@ -953,7 +964,7 @@
           ? `${item.Category} · ${item.Unit}`
           : item.Category;
         document.getElementById('editQtyValue').textContent = String(item.Quantity);
-        document.getElementById('editLocationSelect').value = item.Freezer;
+        document.getElementById('editLocationSelect').value = loc;
         document.getElementById('editNotesInput').value = item.Notes || '';
       }
 
@@ -1003,11 +1014,12 @@
       document.getElementById('editLocationSelect').addEventListener('change', e => {
         const item = state.items.find(i => i.ID === state.editingId);
         if (!item) return;
+        item.Location = e.target.value;
         item.Freezer = e.target.value;
         saveItems();
         syncEditDrawerUI(item);
         render();
-        showToast(`Moved ${item.Name} to ${item.Freezer}`);
+        showToast(`Moved ${item.Name} to ${item.Location}`);
         postToSheet('update', buildItemPayload(item));
       });
 
@@ -1034,14 +1046,13 @@
         postToSheet('delete', { ID: removed.ID, id: removed.ID });
       });
 
-      // Add Item Modal
       const addDialog = document.getElementById('addDialog');
       const addForm = document.getElementById('addForm');
 
       document.getElementById('openAddBtn').addEventListener('click', () => {
         document.getElementById('addName').value = '';
-        document.getElementById('addFreezer').value = state.freezer !== 'All' ? state.freezer : 'Kitchen';
-        document.getElementById('addCategory').value = state.category !== 'All' ? state.category : (state.freezer === 'Pantry' ? 'Dry Goods & Grains' : 'Vegetables');
+        document.getElementById('addLocation').value = state.location !== 'All' ? state.location : 'Kitchen Freezer';
+        document.getElementById('addCategory').value = state.category !== 'All' ? state.category : (state.location === 'Pantry' ? 'Dry Goods & Grains' : 'Vegetables');
         document.getElementById('addQty').value = '';
         document.getElementById('addUnit').value = '';
         document.getElementById('addDate').value = daysAgoStr(0);
@@ -1060,10 +1071,12 @@
         e.preventDefault();
         const rawQty = document.getElementById('addQty').value.trim();
         const parsedQty = rawQty ? Math.max(1, parseInt(rawQty, 10) || 1) : 1;
+        const loc = document.getElementById('addLocation').value;
         const entry = {
           ID: nextId(),
           Name: document.getElementById('addName').value.trim(),
-          Freezer: document.getElementById('addFreezer').value,
+          Location: loc,
+          Freezer: loc,
           Category: document.getElementById('addCategory').value,
           Quantity: parsedQty,
           Unit: document.getElementById('addUnit').value.trim(),
