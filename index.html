@@ -255,11 +255,11 @@
         </div>
 
         <!-- Location Segmented Pills -->
-        <div class="grid grid-cols-4 gap-1 p-1 rounded-full border-2 shrink-0 sm:w-80" style="background-color: var(--surface); border-color: var(--border);" role="tablist" aria-label="Filter by location">
-          <button type="button" data-location="All" class="location-pill py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wide transition-colors">All</button>
-          <button type="button" data-location="Kitchen Freezer" class="location-pill py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wide transition-colors">Kitchen</button>
-          <button type="button" data-location="Garage Freezer" class="location-pill py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wide transition-colors">Garage</button>
-          <button type="button" data-location="Pantry" class="location-pill py-1.5 px-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wide transition-colors">Pantry</button>
+        <div class="flex items-center gap-1 p-1 rounded-full border-2 shrink-0 overflow-x-auto no-scrollbar" style="background-color: var(--surface); border-color: var(--border);" role="tablist" aria-label="Filter by location">
+          <button type="button" data-location="All" class="location-pill shrink-0 py-1.5 px-2.5 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wide whitespace-nowrap transition-colors">All</button>
+          <button type="button" data-location="Kitchen Freezer" class="location-pill shrink-0 py-1.5 px-2.5 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wide whitespace-nowrap transition-colors">Kitchen Freezer</button>
+          <button type="button" data-location="Garage Freezer" class="location-pill shrink-0 py-1.5 px-2.5 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wide whitespace-nowrap transition-colors">Garage Freezer</button>
+          <button type="button" data-location="Pantry" class="location-pill shrink-0 py-1.5 px-2.5 rounded-full text-[10px] sm:text-xs font-black uppercase tracking-wide whitespace-nowrap transition-colors">Pantry</button>
         </div>
       </div>
 
@@ -521,12 +521,6 @@
         return normalizeLocation(item.Location ?? item.location ?? item.Freezer ?? item.freezer);
       }
 
-      function shortLocationLabel(loc) {
-        if (loc === 'Kitchen Freezer') return 'Kitchen';
-        if (loc === 'Garage Freezer') return 'Garage';
-        return loc;
-      }
-
       function normalizeItem(item) {
         const loc = getLocation(item);
         return {
@@ -772,7 +766,6 @@
 
         grid.innerHTML = filtered.map(item => {
           const loc = getLocation(item);
-          const badgeText = shortLocationLabel(loc);
           const days = getAgeDays(item['Date Added']);
           const bg = CATEGORY_VARS[item.Category] || 'var(--cat-other)';
           const tileBorder = CATEGORY_BORDERS[item.Category] || 'var(--border)';
@@ -789,10 +782,10 @@
               class="pb-card rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-h-[172px] sm:min-h-[192px] cursor-pointer select-none focus:outline-none focus:ring-2"
               style="background-color: ${bg}; border-color: ${tileBorder}; --tile-badge: ${tileBadge}; --tw-ring-color: var(--ink);"
             >
-              <!-- Top Row: Location Badge + Smart Aging Pill -->
+              <!-- Top Row: Full Location Badge + Smart Aging Pill -->
               <div class="flex items-start justify-between gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-black uppercase border-2 whitespace-nowrap" style="background-color: var(--surface); border-color: ${tileBorder};">
-                  ${escapeHtml(badgeText)}
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-black uppercase border-2 whitespace-nowrap" style="background-color: var(--surface); border-color: ${tileBorder};">
+                  ${escapeHtml(loc)}
                 </span>
                 ${agingBadgeHtml(days, loc)}
               </div>
